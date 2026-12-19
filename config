@@ -2,8 +2,8 @@
 
 REMOTE='https://mirrors.edge.kernel.org/linuxmint-packages/pool/upstream/c/chromium/'
 REDIRECT='1'
-RELEASES='focal/una jammy/mint21 noble/mint22'
-LINKS='jammy/kinetic jammy/lunar jammy/mantic noble/oracular noble/plucky noble/questing noble/resolute noble/stonking'
+RELEASES='focal/una jammy/mint21 noble/mint22 resolute/mint27'
+LINKS='jammy/kinetic jammy/lunar jammy/mantic noble/oracular noble/plucky noble/questing resolute/stonking'
 EMAIL='phd@phd.re'
 
 umask 022
