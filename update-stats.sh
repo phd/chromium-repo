@@ -37,6 +37,7 @@ VERSIONS_COUNT="${#versions[@]}"
 
 colors=()
 for version in "${versions[@]}"; do
+    echo "colors: version = ${version}"
     color="$(md5sum <<< "${version}" | cut -c2-7 | tr '012def' '333ccc')"
     colors+=("${color}")
 done
@@ -48,7 +49,8 @@ totals=()
 DATE_MIN="${TODAY}"
 DATE_MAX="${TODAY}"
 for dir in "${dirs[@]}"; do
-    counter="$(echo $dir/chromium_*.deb${COUNTER_EXTENSION})"
+    echo "downloads: dir = ${dir}"
+    counter="$(echo ${dir}/chromium_*.deb${COUNTER_EXTENSION})"
     counts=''
     if [ -f "${counter}" ]; then
         counts="$(< ${counter})"
@@ -75,16 +77,19 @@ indent='                  '
 VERSIONS_DATASET=''
 VERSIONS_DATASET+="${indent}data: [${LF}"
 for i in "${!versions[@]}"; do
+    echo "totals: version = ${versions[$i]}"
     VERSIONS_DATASET+="${indent}  { x: '${versions[$i]}', y: ${totals[$i]} },${LF}"
 done
 VERSIONS_DATASET+="${indent}],${LF}"
 VERSIONS_DATASET+="${indent}backgroundColor: [${LF}"
 for color in "${colors[@]}"; do
+    echo "colors 1: color = ${color}"
     VERSIONS_DATASET+="${indent}  '#${color}66',${LF}"
 done
 VERSIONS_DATASET+="${indent}],${LF}"
 VERSIONS_DATASET+="${indent}borderColor: [${LF}"
 for color in "${colors[@]}"; do
+    echo "colors 2: color = ${color}"
     VERSIONS_DATASET+="${indent}  '#${color}ff',${LF}"
 done
 VERSIONS_DATASET+="${indent}],${LF}"
@@ -94,6 +99,7 @@ indent='                '
 DAILY_DATASETS=''
 order=0
 for i in "${!versions[@]}"; do
+    echo "daily: i = ${i}, version = ${versions[$i]}"
     ((order--)) || true
     DAILY_DATASETS+="${indent}{${LF}"
     DAILY_DATASETS+="${indent}  order:           ${order},${LF}"
